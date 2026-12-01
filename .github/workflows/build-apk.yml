@@ -41,9 +41,7 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME --licenses >/dev/null
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME \
             "platform-tools" \
-            "platforms;android-34" \
             "platforms;android-35" \
-            "build-tools;34.0.0" \
             "build-tools;35.0.0"
 
       - name: Create package.json if not present
@@ -59,7 +57,7 @@ jobs:
           fi
 
       - name: Install Capacitor
-        run: npm install @capacitor/core @capacitor/cli @capacitor/android
+        run: npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 
       - name: Init and Sync Android project
         run: |
