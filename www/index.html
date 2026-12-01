@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>گالری لومینا - خانه</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap');
+    :root { --accent: #7c5cfc; --bg: #121318; --blur: 16px; }
+    body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg); -webkit-tap-highlight-color: transparent; }
+    .accent-bg { background-color: var(--accent) !important; }
+    .accent-text { color: var(--accent) !important; }
+    .accent-border { border-color: var(--accent) !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="text-white min-h-screen pb-24 select-none transition-colors duration-300">
+  <!-- هدر -->
+  <header class="sticky top-0 z-30 backdrop-blur-md px-5 py-4 flex items-center justify-between border-b border-white/5" style="background-color: color-mix(in srgb, var(--bg) 85%, transparent);">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full accent-bg flex items-center justify-center shadow-lg">
+        <i class="fa-solid fa-camera-retro text-white text-lg"></i>
+      </div>
+      <div>
+        <h1 class="text-base font-bold text-white tracking-tight">گالری لومینا</h1>
+        <p class="text-xs text-white/50">Lumina Gallery</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="theme.html" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center border border-white/10">
+        <i class="fa-solid fa-palette text-sm accent-text"></i>
+      </a>
+      <button type="button" onclick="toggleSearch()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center border border-white/10">
+        <i class="fa-solid fa-magnifying-glass text-sm text-white/70"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- باکس جستجو (مخفی به صورت پیش‌فرض) -->
+  <div id="searchBox" class="hidden px-4 pt-3">
+    <input type="text" id="searchInput" oninput="renderPhotos()" placeholder="جستجو در عنوان عکس‌ها..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-white/40 focus:outline-none accent-border">
+  </div>
+
+  <!-- بنر تم فعال -->
+  <div class="mx-4 mt-4 p-3.5 rounded-2xl bg-white/5 border accent-border flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2.5 h-2.5 rounded-full accent-bg animate-pulse"></span>
+      <span id="activeThemeName" class="text-xs text-white/90 font-medium">تم فعال: بنفش سایبر</span>
+    </div>
+    <a href="theme.html" class="px-3 py-1 text-xs rounded-full accent-bg text-white font-medium hover:opacity-90 transition-all">تغییر تم</a>
+  </div>
+
+  <!-- فیلترها -->
+  <div id="filterBar" class="flex items-center gap-2 px-4 py-3 overflow-x-auto no-scrollbar">
+    <button type="button" onclick="setFilter('all', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium accent-bg text-white shrink-0">همه عکس‌ها</button>
+    <button type="button" onclick="setFilter('fav', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 text-white/70 shrink-0 border border-white/5">علاقه‌مندی‌ها</button>
+    <button type="button" onclick="setFilter('طبیعت', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 text-white/70 shrink-0 border border-white/5">طبیعت</button>
+    <button type="button" onclick="setFilter('معماری', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 text-white/70 shrink-0 border border-white/5">معماری</button>
+  </div>
+
+  <!-- گرید تصاویر -->
+  <main class="px-4 space-y-4">
+    <div class="flex items-center justify-between py-1 text-xs text-white/60">
+      <span class="font-medium"><i class="fa-regular fa-calendar ml-1 accent-text"></i> <span id="photoCount">۰ عکس</span></span>
+    </div>
+    <div id="photoGrid" class="grid grid-cols-2 gap-3"></div>
+  </main>
+
+  <!-- ورودی مخفی انتخاب عکس از گوشی -->
+  <input type="file" id="fileInput" accept="image/*" multiple class="hidden" onchange="handleAddPhotos(event)">
+
+  <!-- دکمه شناور افزودن -->
+  <button type="button" onclick="document.getElementById('fileInput').click()" class="fixed bottom-24 left-5 z-40 px-4 py-2.5 rounded-full accent-bg text-white font-medium shadow-xl flex items-center gap-2 border border-white/20 active:scale-95 transition">
+    <i class="fa-solid fa-plus"></i>
+    <span class="text-xs">افزودن عکس</span>
+  </button>
+
+  <!-- منوی پایین -->
+  <nav class="fixed bottom-0 inset-x-0 backdrop-blur-lg border-t border-white/10 px-6 py-2.5 flex items-center justify-between z-50" style="background-color: color-mix(in srgb, var(--bg) 92%, transparent);">
+    <a href="index.html" class="flex flex-col items-center gap-1 accent-text">
+      <i class="fa-solid fa-image text-lg"></i>
+      <span class="text-[11px] font-semibold">گالری</span>
+    </a>
+    <a href="albums.html" class="flex flex-col items-center gap-1 text-white/50 hover:text-white">
+      <i class="fa-solid fa-folder text-lg"></i>
+      <span class="text-[11px]">آلبوم‌ها</span>
+    </a>
+    <a href="theme.html" class="flex flex-col items-center gap-1 text-white/50 hover:text-white">
+      <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+      <span class="text-[11px]">شخصی‌سازی</span>
+    </a>
+  </nav>
+
+  <script>
+    const defaultPhotos = [
+      { id: '1', title: 'چشم‌انداز سایبری', category: 'معماری', fav: true, meta: 'ISO 100 • f/1.8 • 1/250s', raw: true, src: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&auto=format&fit=crop' },
+      { id: '2', title: 'خطوط مدرن بتنی', category: 'معماری', fav: false, meta: '24mm • f/2.8 • 1/500s', raw: false, src: 'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?w=600&auto=format&fit=crop' },
+      { id: '3', title: 'جنگل مه‌آلود شمال', category: 'طبیعت', fav: true, meta: '35mm • f/4.0 • 1/125s', raw: true, src: 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&auto=format&fit=crop' },
+      { id: '4', title: 'غروب کوهستان', category: 'طبیعت', fav: false, meta: '50mm • f/5.6 • 1/200s', raw: false, src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&auto=format&fit=crop' }
+    ];
+
+    let currentFilter = 'all';
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function applyTheme() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('lumina_theme') || '{"accent":"#7c5cfc","bg":"#121318","blur":"16","name":"بنفش سایبر"}');
+        document.documentElement.style.setProperty('--accent', saved.accent || '#7c5cfc');
+        document.documentElement.style.setProperty('--bg', saved.bg || '#121318');
+        document.documentElement.style.setProperty('--blur', (saved.blur || '16') + 'px');
+        document.getElementById('activeThemeName').innerText = 'تم فعال: ' + (saved.name || 'سفارشی');
+      } catch (err) {
+        console.error('Theme error:', err);
+      }
+    }
+
+    function getPhotos() {
+      try {
+        const stored = localStorage.getItem('lumina_photos');
+        if (!stored) {
+          localStorage.setItem('lumina_photos', JSON.stringify(defaultPhotos));
+          return defaultPhotos;
+        }
+        return JSON.parse(stored);
+      } catch (err) {
+        return defaultPhotos;
+      }
+    }
+
+    function toggleFav(e, id) {
+      e.preventDefault();
+      e.stopPropagation();
+      const photos = getPhotos().map(p => p.id === id ? { ...p, fav: !p.fav } : p);
+      localStorage.setItem('lumina_photos', JSON.stringify(photos));
+      renderPhotos();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('accent-bg', 'text-white');
+        b.classList.add('bg-white/5', 'text-white/70');
+      });
+      btn.classList.remove('bg-white/5', 'text-white/70');
+      btn.classList.add('accent-bg', 'text-white');
+      renderPhotos();
+    }
+
+    function toggleSearch() {
+      const box = document.getElementById('searchBox');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) document.getElementById('searchInput').focus();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAddPhotos(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const currentPhotos = getPhotos();
+      const newItems = [];
+
+      for (const file of files) {
+        try {
+          const dataUrl = await readFileAsDataURL(file);
+          newItems.push({
+            id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+            title: file.name.replace(/\.[^/.]+$/, '') || 'تصویر جدید',
+            category: 'طبیعت',
+            fav: false,
+            meta: 'تصویر جدید • گالری',
+            raw: false,
+            src: dataUrl
+          });
+        } catch (err) {
+          console.error('Error reading file:', err);
+        }
+      }
+
+      try {
+        localStorage.setItem('lumina_photos', JSON.stringify([...newItems, ...currentPhotos]));
+        renderPhotos();
+      } catch (err) {
+        alert('فضای ذخیره‌سازی پر شده است؛ حجم یا تعداد عکس‌ها کمتر باشد.');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function renderPhotos() {
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      let photos = getPhotos();
+      if (currentFilter === 'fav') photos = photos.filter(p => p.fav);
+      else if (currentFilter !== 'all') photos = photos.filter(p => p.category === currentFilter);
+      if (query) photos = photos.filter(p => (p.title || '').toLowerCase().includes(query));
+
+      document.getElementById('photoCount').innerText = photos.length + ' عکس';
+      const grid = document.getElementById('photoGrid');
+      if (!photos.length) {
+        grid.innerHTML = '<div class="col-span-2 text-center py-12 text-xs text-white/40">عکسی یافت نشد</div>';
+        return;
+      }
+
+      grid.innerHTML = photos.map(p => {
+        const safeId = escapeHtml(p.id);
+        const safeTitle = escapeHtml(p.title);
+        const safeMeta = escapeHtml(p.meta);
+        const safeSrc = escapeHtml(p.src);
+        return `
+          <a href="detail.html?id=${encodeURIComponent(p.id)}" class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white/5 border border-white/10 block">
+            <img src="${safeSrc}" alt="${safeTitle}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            ${p.raw ? '<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/60 backdrop-blur-md text-amber-300 border border-white/10">RAW</span>' : ''}
+            <button type="button" onclick="toggleFav(event, '${safeId}')" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center ${p.fav ? 'text-rose-500' : 'text-white/60'}">
+              <i class="fa-${p.fav ? 'solid' : 'regular'} fa-heart text-xs"></i>
+            </button>
+            <div class="absolute bottom-2.5 right-2.5 left-2.5">
+              <p class="text-xs font-semibold text-white truncate">${safeTitle}</p>
+              <p class="text-[10px] text-white/60 mt-0.5">${safeMeta}</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    applyTheme();
+    renderPhotos();
+  </script>
+</body>
+</html>
