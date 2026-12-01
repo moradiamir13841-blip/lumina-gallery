@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>درباره ما و ارتباط با سازنده - گالری لومینا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap');
+    :root { --accent: #7c5cfc; --bg: #121318; --blur: 16px; }
+    body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg); -webkit-tap-highlight-color: transparent; }
+    .accent-bg { background-color: var(--accent) !important; }
+    .accent-text { color: var(--accent) !important; }
+    .accent-border { border-color: var(--accent) !important; }
+    .glass-header {
+      background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen pb-12 select-none transition-colors duration-300">
+  <!-- هدر -->
+  <header class="sticky top-0 z-30 glass-header px-5 py-4 flex items-center justify-between border-b border-white/5">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center border border-white/10 hover:bg-white/10 transition">
+        <i class="fa-solid fa-arrow-right text-sm"></i>
+      </a>
+      <h1 class="text-base font-bold text-white">درباره ما و ارتباط با سازنده</h1>
+    </div>
+    <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-white/50">v1.2.0</span>
+  </header>
+
+  <main class="p-4 space-y-6 max-w-md mx-auto">
+    <!-- معرفی برنامه و آیکون -->
+    <div class="text-center pt-2 pb-1 flex flex-col items-center">
+      <div class="relative w-24 h-24 mb-3">
+        <div class="absolute inset-0 rounded-3xl bg-[#7c5cfc]/30 blur-xl"></div>
+        <img src="icon.png" alt="Lumina Gallery" class="relative w-full h-full object-contain rounded-3xl border border-white/10 shadow-2xl">
+      </div>
+      <h2 class="text-lg font-bold text-white tracking-tight">گالری لومینا</h2>
+      <p class="text-xs text-white/60 mt-1 max-w-[280px]">گالری هوشمند و مدرن با قابلیت شخصی‌سازی کامل تم و آلبوم محرمانه رمزنگاری‌شده</p>
+
+      <div class="flex items-center gap-2 mt-3 flex-wrap justify-center">
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] bg-white/5 border border-white/10 text-[#cabeff]">سایبر ویولت</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] bg-white/5 border border-white/10 text-emerald-400">بهینه برای APK</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] bg-white/5 border border-white/10 text-amber-300">رمز عبور امن</span>
+      </div>
+    </div>
+
+    <!-- کارت مشخصات سازنده -->
+    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+      <div>
+        <span class="text-[10px] text-[#cabeff] font-mono tracking-wider">CREATOR & DEVELOPER</span>
+        <h3 class="text-base font-bold text-white mt-0.5">amir moradi</h3>
+        <p class="text-xs text-white/60">امیر مرادی • طراح و مهندس نرم‌افزار</p>
+      </div>
+      <div class="w-12 h-12 rounded-full accent-bg flex items-center justify-center shadow-lg shadow-[#7c5cfc]/30">
+        <i class="fa-solid fa-code text-white text-lg"></i>
+      </div>
+    </div>
+
+    <!-- اطلاعات تماس مستقیم -->
+    <div class="space-y-3">
+      <h3 class="text-xs font-bold text-white/70 px-1 flex items-center gap-2">
+        <i class="fa-solid fa-satellite-dish accent-text"></i> راه‌های ارتباطی مستقیم
+      </h3>
+
+      <!-- تلگرام -->
+      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between hover:border-[#7c5cfc]/50 transition">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-lg">
+            <i class="fa-brands fa-telegram"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-white">تلگرام سازنده</p>
+            <p class="text-[11px] text-white/60 font-mono" dir="ltr">@iZerox_78</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="copyText('@iZerox_78')" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[11px] text-white/80 transition" title="کپی آیدی">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+          <a href="https://t.me/iZerox_78" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl accent-bg hover:opacity-90 text-[11px] font-medium text-white transition flex items-center gap-1">
+            <span>ارتباط</span>
+            <i class="fa-solid fa-arrow-left text-[9px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- ایمیل -->
+      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between hover:border-[#7c5cfc]/50 transition">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-white">پست الکترونیکی (Gmail)</p>
+            <p class="text-[11px] text-white/60 font-mono" dir="ltr">moradiamir13841@gmail.com</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="copyText('moradiamir13841@gmail.com')" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[11px] text-white/80 transition" title="کپی ایمیل">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+          <a href="mailto:moradiamir13841@gmail.com" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-medium text-white transition flex items-center gap-1">
+            <span>ارسال</span>
+            <i class="fa-solid fa-arrow-left text-[9px]"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- فرم ارسال پیام / فیدبک -->
+    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+      <h3 class="text-xs font-bold text-white flex items-center gap-2">
+        <i class="fa-solid fa-lightbulb accent-text"></i> پیشنهاد یا گزارش مشکل
+      </h3>
+      <textarea id="feedbackText" rows="3" placeholder="متن پیام شما برای امیر مرادی..." class="w-full p-3 rounded-xl bg-black/30 border border-white/10 text-xs text-white placeholder-white/40 focus:outline-none accent-border"></textarea>
+      <button type="button" onclick="sendFeedback()" class="w-full py-2.5 rounded-xl accent-bg hover:opacity-90 text-white font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>ارسال مستقیم پیام</span>
+      </button>
+    </div>
+
+    <!-- فوتر با نام سازنده -->
+    <div class="text-center pt-4 pb-2 space-y-1">
+      <p class="text-xs text-white/80">
+        ساخته شده با ❤️ توسط <span class="font-bold text-white font-mono">amir moradi</span>
+      </p>
+      <p class="text-[10px] text-white/40 font-mono">© 2025 Lumina Gallery • All rights reserved</p>
+    </div>
+  </main>
+
+  <!-- توست اعلان کپی -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full accent-bg text-white text-xs font-bold shadow-xl hidden z-50">
+    متن در کلیپ‌بورد کپی شد!
+  </div>
+
+  <script>
+    let toastTimer = null;
+
+    function applyTheme() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('lumina_theme') || '{"accent":"#7c5cfc","bg":"#121318","blur":"16"}');
+        document.documentElement.style.setProperty('--accent', saved.accent || '#7c5cfc');
+        document.documentElement.style.setProperty('--bg', saved.bg || '#121318');
+        document.documentElement.style.setProperty('--blur', (saved.blur ?? '16') + 'px');
+      } catch (err) {
+        console.error('Theme error:', err);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function fallbackCopy(val) {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(val) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(val)
+          .then(() => showToast('متن در کلیپ‌بورد کپی شد!'))
+          .catch(() => {
+            if (fallbackCopy(val)) showToast('متن در کلیپ‌بورد کپی شد!');
+            else alert('کپی متن امکان‌پذیر نیست.');
+          });
+      } else {
+        if (fallbackCopy(val)) showToast('متن در کلیپ‌بورد کپی شد!');
+        else alert('کپی متن امکان‌پذیر نیست.');
+      }
+    }
+
+    function sendFeedback() {
+      const input = document.getElementById('feedbackText');
+      const text = input.value.trim();
+      if (!text) {
+        alert('لطفاً ابتدا متن پیام را وارد کنید.');
+        return;
+      }
+      window.location.href = `mailto:moradiamir13841@gmail.com?subject=${encodeURIComponent('پیام از کاربران گالری لومینا')}&body=${encodeURIComponent(text)}`;
+    }
+
+    applyTheme();
+  </script>
+</body>
+</html>

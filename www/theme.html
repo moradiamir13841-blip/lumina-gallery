@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>شخصی‌سازی تم گالری</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap');
+    :root { --accent: #7c5cfc; --bg: #121318; --blur: 16px; }
+    body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg); -webkit-tap-highlight-color: transparent; }
+    .accent-bg { background-color: var(--accent) !important; }
+    .accent-text { color: var(--accent) !important; }
+    .accent-border { border-color: var(--accent) !important; }
+    .glass-header {
+      background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+    .glass-nav {
+      background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen pb-24 select-none transition-colors duration-300">
+  <header class="sticky top-0 z-30 glass-header px-5 py-4 flex items-center justify-between border-b border-white/5">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+        <i class="fa-solid fa-arrow-right text-sm"></i>
+      </a>
+      <h1 class="text-base font-bold text-white">تنظیمات و تم دلخواه</h1>
+    </div>
+  </header>
+
+  <main class="p-4 space-y-6">
+    <!-- پالت‌های آماده -->
+    <div>
+      <h2 class="text-sm font-bold text-white mb-3">پالت‌های آماده اختصاصی</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="selectPreset('#7c5cfc', '#121318', 'بنفش سایبر')" class="text-right p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition">
+          <div class="w-8 h-8 rounded-full bg-[#7c5cfc] mb-2"></div>
+          <p class="text-xs font-bold text-white">بنفش سایبر</p>
+          <p class="text-[10px] text-white/50">Cyber Violet</p>
+        </button>
+        <button type="button" onclick="selectPreset('#00E5FF', '#000000', 'تاریک مطلق')" class="text-right p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition">
+          <div class="w-8 h-8 rounded-full bg-[#00E5FF] mb-2"></div>
+          <p class="text-xs font-bold text-white">تاریک مطلق</p>
+          <p class="text-[10px] text-white/50">AMOLED Pitch</p>
+        </button>
+        <button type="button" onclick="selectPreset('#FF5252', '#1a1112', 'غروب گرم')" class="text-right p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition">
+          <div class="w-8 h-8 rounded-full bg-[#FF5252] mb-2"></div>
+          <p class="text-xs font-bold text-white">غروب گرم</p>
+          <p class="text-[10px] text-white/50">Warm Sunset</p>
+        </button>
+        <button type="button" onclick="selectPreset('#00E676', '#0d1914', 'زمردی مینیمال')" class="text-right p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 transition">
+          <div class="w-8 h-8 rounded-full bg-[#00E676] mb-2"></div>
+          <p class="text-xs font-bold text-white">زمردی مینیمال</p>
+          <p class="text-[10px] text-white/50">Forest Emerald</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- تنظیمات سفارشی‌سازی -->
+    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+      <h3 class="text-xs font-bold text-white flex items-center gap-2">
+        <i class="fa-solid fa-sliders accent-text"></i> سازنده رنگ دلخواه
+      </h3>
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-white/80">رنگ اصلی دکمه‌ها و المان‌ها</span>
+        <input type="color" id="accentPicker" value="#7c5cfc" oninput="onCustomChange()" class="w-8 h-8 rounded-full cursor-pointer bg-transparent border-0">
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-white/80">رنگ پس‌زمینه اپلیکیشن</span>
+        <input type="color" id="bgPicker" value="#121318" oninput="onCustomChange()" class="w-8 h-8 rounded-full cursor-pointer bg-transparent border-0">
+      </div>
+      <div>
+        <div class="flex justify-between text-xs text-white/80 mb-2">
+          <span>شدت ماتی گلس (Glass Blur)</span>
+          <span id="blurVal" class="accent-text">16px</span>
+        </div>
+        <input type="range" id="blurSlider" min="0" max="30" value="16" oninput="onCustomChange()" class="w-full">
+      </div>
+    </div>
+
+    <!-- دکمه ذخیره -->
+    <button type="button" onclick="saveTheme()" class="w-full py-3.5 rounded-2xl accent-bg text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 active:scale-95 transition">
+      <i class="fa-solid fa-floppy-disk"></i>
+      <span>ذخیره و اعمال تم</span>
+    </button>
+
+    <button type="button" onclick="selectPreset('#7c5cfc', '#121318', 'بنفش سایبر'); saveTheme();" class="w-full py-2.5 rounded-2xl bg-white/5 text-white/60 text-xs font-medium hover:text-white transition">
+      بازگردانی به حالت پیش‌فرض
+    </button>
+  </main>
+
+  <!-- پیام ذخیره موفق -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full accent-bg text-white text-xs font-bold shadow-xl hidden z-50">
+    تم با موفقیت ذخیره و اعمال شد!
+  </div>
+
+  <!-- منوی پایین -->
+  <nav class="fixed bottom-0 inset-x-0 glass-nav border-t border-white/10 px-6 py-2.5 flex items-center justify-between z-50">
+    <a href="index.html" class="flex flex-col items-center gap-1 text-white/50 hover:text-white">
+      <i class="fa-solid fa-image text-lg"></i>
+      <span class="text-[11px]">گالری</span>
+    </a>
+    <a href="albums.html" class="flex flex-col items-center gap-1 text-white/50 hover:text-white">
+      <i class="fa-solid fa-folder text-lg"></i>
+      <span class="text-[11px]">آلبوم‌ها</span>
+    </a>
+    <a href="theme.html" class="flex flex-col items-center gap-1 accent-text">
+      <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+      <span class="text-[11px] font-semibold">شخصی‌سازی</span>
+    </a>
+  </nav>
+
+  <script>
+    let selectedName = 'بنفش سایبر';
+    let toastTimer = null;
+
+    function loadTheme() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('lumina_theme') || '{"accent":"#7c5cfc","bg":"#121318","blur":"16","name":"بنفش سایبر"}');
+        document.getElementById('accentPicker').value = saved.accent || '#7c5cfc';
+        document.getElementById('bgPicker').value = saved.bg || '#121318';
+        document.getElementById('blurSlider').value = saved.blur ?? '16';
+        selectedName = saved.name || 'سفارشی';
+      } catch (err) {
+        console.error('Theme load error:', err);
+      }
+      livePreview();
+    }
+
+    function selectPreset(accent, bg, name) {
+      document.getElementById('accentPicker').value = accent;
+      document.getElementById('bgPicker').value = bg;
+      selectedName = name;
+      livePreview();
+    }
+
+    function onCustomChange() {
+      selectedName = 'سفارشی';
+      livePreview();
+    }
+
+    function livePreview() {
+      const accent = document.getElementById('accentPicker').value;
+      const bg = document.getElementById('bgPicker').value;
+      const blur = document.getElementById('blurSlider').value;
+      document.getElementById('blurVal').innerText = blur + 'px';
+      document.documentElement.style.setProperty('--accent', accent);
+      document.documentElement.style.setProperty('--bg', bg);
+      document.documentElement.style.setProperty('--blur', blur + 'px');
+    }
+
+    function saveTheme() {
+      const data = {
+        accent: document.getElementById('accentPicker').value,
+        bg: document.getElementById('bgPicker').value,
+        blur: document.getElementById('blurSlider').value,
+        name: selectedName
+      };
+      try {
+        localStorage.setItem('lumina_theme', JSON.stringify(data));
+      } catch (err) {
+        console.error('Theme save error:', err);
+      }
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    loadTheme();
+  </script>
+</body>
+</html>

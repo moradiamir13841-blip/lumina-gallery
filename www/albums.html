@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>آلبوم‌های گالری</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap');
+    :root { --accent: #7c5cfc; --bg: #121318; --blur: 16px; }
+    body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg); -webkit-tap-highlight-color: transparent; }
+    .accent-text { color: var(--accent) !important; }
+    .glass-header {
+      background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+    .glass-nav {
+      background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen pb-24 select-none transition-colors duration-300">
+  <header class="sticky top-0 z-30 glass-header px-5 py-4 flex items-center justify-between border-b border-white/5">
+    <h1 class="text-base font-bold text-white">آلبوم‌ها و دسته‌بندی</h1>
+    <button type="button" onclick="createAlbum()" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+      <i class="fa-solid fa-plus text-sm accent-text"></i>
+    </button>
+  </header>
+
+  <main class="p-4 space-y-6">
+    <div>
+      <h2 class="text-xs font-bold text-white/70 mb-3 flex items-center gap-1.5">
+        <i class="fa-solid fa-wand-magic-sparkles accent-text"></i> هوش مصنوعی و تفکیک خودکار
+      </h2>
+      <div class="grid grid-cols-4 gap-2.5 text-center">
+        <a href="index.html" class="p-3 rounded-2xl bg-white/5 border border-white/5 flex flex-col items-center">
+          <i class="fa-solid fa-user-group accent-text text-lg mb-1"></i>
+          <span class="text-[11px] font-medium">چهره‌ها</span>
+          <span class="text-[9px] text-white/40">۴۲ نفر</span>
+        </a>
+        <a href="index.html" class="p-3 rounded-2xl bg-white/5 border border-white/5 flex flex-col items-center">
+          <i class="fa-solid fa-location-dot text-[#00E5FF] text-lg mb-1"></i>
+          <span class="text-[11px] font-medium">مکان‌ها</span>
+          <span class="text-[9px] text-white/40">۱۸ شهر</span>
+        </a>
+        <a href="index.html" class="p-3 rounded-2xl bg-white/5 border border-white/5 flex flex-col items-center">
+          <i class="fa-solid fa-video text-[#FF5252] text-lg mb-1"></i>
+          <span class="text-[11px] font-medium">ویدیوها</span>
+          <span class="text-[9px] text-white/40">۶۴ کلیپ</span>
+        </a>
+        <a href="index.html" class="p-3 rounded-2xl bg-white/5 border border-white/5 flex flex-col items-center">
+          <i class="fa-solid fa-lock text-amber-400 text-lg mb-1"></i>
+          <span class="text-[11px] font-medium">محرمانه</span>
+          <span class="text-[9px] text-white/40">رمزدار</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-bold text-white/70 mb-3">مجموعه‌ها</h2>
+      <div id="albumsGrid" class="grid grid-cols-2 gap-3"></div>
+    </div>
+  </main>
+
+  <nav class="fixed bottom-0 inset-x-0 glass-nav border-t border-white/10 px-6 py-2.5 flex items-center justify-between z-50">
+    <a href="index.html" class="flex flex-col items-center gap-1 text-white/50 hover:text-white">
+      <i class="fa-solid fa-image text-lg"></i>
+      <span class="text-[11px]">گالری</span>
+    </a>
+    <a href="albums.html" class="flex flex-col items-center gap-1 accent-text">
+      <i class="fa-solid fa-folder text-lg"></i>
+      <span class="text-[11px] font-semibold">آلبوم‌ها</span>
+    </a>
+    <a href="theme.html" class="flex flex-col items-center gap-1 text-white/50 hover:text-white">
+      <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+      <span class="text-[11px]">شخصی‌سازی</span>
+    </a>
+  </nav>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function applyTheme() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('lumina_theme') || '{"accent":"#7c5cfc","bg":"#121318","blur":"16"}');
+        document.documentElement.style.setProperty('--accent', saved.accent || '#7c5cfc');
+        document.documentElement.style.setProperty('--bg', saved.bg || '#121318');
+        document.documentElement.style.setProperty('--blur', (saved.blur ?? '16') + 'px');
+      } catch (err) {
+        console.error('Theme error:', err);
+      }
+    }
+
+    const defaultAlbums = [
+      { title: 'سفر به شمال', count: '۱۲۴ تصویر', img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&auto=format&fit=crop' },
+      { title: 'معماری شهری', count: '۸۵ تصویر', img: 'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?w=600&auto=format&fit=crop' }
+    ];
+
+    function getAlbums() {
+      try {
+        const stored = localStorage.getItem('lumina_albums');
+        if (!stored) {
+          localStorage.setItem('lumina_albums', JSON.stringify(defaultAlbums));
+          return defaultAlbums;
+        }
+        return JSON.parse(stored);
+      } catch (err) {
+        return defaultAlbums;
+      }
+    }
+
+    function createAlbum() {
+      const name = prompt('نام آلبوم جدید را وارد کنید:');
+      if (!name || !name.trim()) return;
+      const albums = getAlbums();
+      albums.push({
+        title: name.trim(),
+        count: '۰ تصویر',
+        img: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&auto=format&fit=crop'
+      });
+      try {
+        localStorage.setItem('lumina_albums', JSON.stringify(albums));
+      } catch (err) {
+        alert('خطا در ذخیره آلبوم');
+      }
+      renderAlbums();
+    }
+
+    function renderAlbums() {
+      const grid = document.getElementById('albumsGrid');
+      const albums = getAlbums();
+      grid.innerHTML = `
+        <button type="button" onclick="createAlbum()" class="aspect-square rounded-2xl border-2 border-dashed border-white/10 hover:border-white/30 flex flex-col items-center justify-center p-4 bg-white/[0.02]">
+          <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 mb-2">
+            <i class="fa-solid fa-plus text-base"></i>
+          </div>
+          <span class="text-xs font-bold text-white">ساخت آلبوم جدید</span>
+        </button>
+      ` + albums.map(a => {
+        const safeTitle = escapeHtml(a.title);
+        const safeCount = escapeHtml(a.count);
+        const safeImg = escapeHtml(a.img);
+        return `
+          <a href="index.html" class="aspect-square rounded-2xl overflow-hidden relative group border border-white/10 block">
+            <img src="${safeImg}" alt="${safeTitle}" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-3 right-3 left-3 text-right">
+              <p class="text-xs font-bold text-white truncate">${safeTitle}</p>
+              <p class="text-[10px] text-white/60">${safeCount}</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    applyTheme();
+    renderAlbums();
+  </script>
+</body>
+</html>

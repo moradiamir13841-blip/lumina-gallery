@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>تنظیمات دستگاه و برنامه - گالری لومینا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap');
+    :root { --accent: #7c5cfc; --bg: #121318; --blur: 16px; }
+    body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg); -webkit-tap-highlight-color: transparent; }
+    .accent-bg { background-color: var(--accent) !important; }
+    .accent-text { color: var(--accent) !important; }
+    .accent-border { border-color: var(--accent) !important; }
+    .glass-header {
+      background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+    .glass-nav {
+      background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen pb-24 select-none transition-colors duration-300">
+  <!-- هدر -->
+  <header class="sticky top-0 z-30 glass-header px-5 py-4 flex items-center justify-between border-b border-white/5">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center border border-white/10 hover:bg-white/10 transition">
+        <i class="fa-solid fa-arrow-right text-sm"></i>
+      </a>
+      <h1 class="text-base font-bold text-white">تنظیمات و همگام با دستگاه</h1>
+    </div>
+    <a href="about.html" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center border border-white/10 hover:bg-white/10 transition" title="درباره ما">
+      <i class="fa-solid fa-circle-info text-sm accent-text"></i>
+    </a>
+  </header>
+
+  <main class="p-4 space-y-6 max-w-md mx-auto">
+    <!-- بنر وضعیت سخت‌افزار و حافظه دستگاه -->
+    <div class="p-4 rounded-3xl bg-white/5 border border-white/10 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl accent-text">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-bold text-white">Galaxy S24 Ultra</h2>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-[#cabeff] border border-white/10">SD 8 Gen 3</span>
+            </div>
+            <p class="text-xs text-white/50 mt-0.5">اندروید ۱۴ • One UI 6.1</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+          <i class="fa-solid fa-cloud-arrow-down text-[9px]"></i>
+          <span>همگام با سیستم</span>
+        </span>
+      </div>
+
+      <!-- نوار مصرف حافظه دستگاه -->
+      <div class="space-y-1.5 pt-2 border-t border-white/5">
+        <div class="flex justify-between text-xs text-white/70">
+          <span>فضای اشغال‌شده توسط رسانه‌ها</span>
+          <span class="font-mono text-white/90">۳.۲ GB / ۲۵۶ GB</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
+          <div class="h-full accent-bg" style="width: 25%"></div>
+          <div class="h-full bg-sky-400" style="width: 15%"></div>
+        </div>
+        <div class="flex items-center gap-4 text-[10px] text-white/40 pt-1">
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full accent-bg"></span> عکس‌ها: ۲.۱ GB</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span> ویدیوها: ۱.۱ GB</span>
+          <span class="mr-auto font-mono">۲۲۸ GB آزاد</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- تنظیمات نمایشگر و سخت‌افزار -->
+    <div class="space-y-3">
+      <h3 class="text-xs font-bold text-white/70 px-1 flex items-center gap-2">
+        <i class="fa-solid fa-display accent-text"></i> نمایشگر و پردازش سخت‌افزاری
+      </h3>
+      <div class="rounded-2xl bg-white/5 border border-white/10 divide-y divide-white/5">
+        <!-- 120Hz -->
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center accent-text">
+              <i class="fa-solid fa-gauge-high"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">پیمایش فوق روان ۱۲۰ هرتز</p>
+              <p class="text-[10px] text-white/50">هماهنگی کامل با نرخ نوسازی داینامیک صفحه</p>
+            </div>
+          </div>
+          <input id="pref_smooth120" type="checkbox" checked onchange="savePref('smooth120', this.checked)" class="w-5 h-5 accent-[#7c5cfc] rounded">
+        </div>
+
+        <!-- HDR -->
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-amber-400">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">حداکثر روشنایی در حالت HDR</p>
+              <p class="text-[10px] text-white/50">نمایش گستره دینامیکی کامل و رنگ‌های طبیعی</p>
+            </div>
+          </div>
+          <input id="pref_autoHdr" type="checkbox" checked onchange="savePref('autoHdr', this.checked)" class="w-5 h-5 accent-[#7c5cfc] rounded">
+        </div>
+
+        <!-- پیش‌نمایش کیفیت بالا -->
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-sky-400">
+              <i class="fa-solid fa-photo-film"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">کیفیت پیش‌نمایش بندانگشتی</p>
+              <p class="text-[10px] text-white/50">رزولوشن فوق‌العاده Ultra-Res</p>
+            </div>
+          </div>
+          <select id="pref_thumbQuality" onchange="savePref('thumbQuality', this.value)" class="bg-black/40 text-xs text-white/80 rounded-xl px-2.5 py-1 border border-white/10 outline-none">
+            <option value="high" selected>عالی</option>
+            <option value="medium">متوسط (مصرف کم)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ذخیره‌سازی و حافظه پنهان -->
+    <div class="space-y-3">
+      <h3 class="text-xs font-bold text-white/70 px-1 flex items-center gap-2">
+        <i class="fa-solid fa-hard-drive accent-text"></i> ذخیره‌سازی و حافظه پنهان
+      </h3>
+      <div class="rounded-2xl bg-white/5 border border-white/10 divide-y divide-white/5">
+        <!-- پوشه‌های فعال -->
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-emerald-400">
+              <i class="fa-solid fa-folder-tree"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">پوشه‌های فعال دستگاه</p>
+              <p class="text-[10px] text-white/50">DCIM, Pictures, Screenshots, Download</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-angle-left text-white/40 text-xs"></i>
+        </div>
+
+        <!-- پاک‌سازی کش -->
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-rose-400">
+              <i class="fa-solid fa-broom"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">حافظه موقت کش (Cache)</p>
+              <p class="text-[10px] text-white/50">حجم مصرفی کنونی: <span id="cacheSize">۴۲۰ مگابایت</span></p>
+            </div>
+          </div>
+          <button type="button" onclick="clearCache()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-medium transition flex items-center gap-1">
+            <i class="fa-solid fa-trash-can text-[10px]"></i>
+            <span>پاک‌سازی</span>
+          </button>
+        </div>
+
+        <!-- سطل زباله هوشمند -->
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-amber-300">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">سطل زباله هوشمند</p>
+              <p class="text-[10px] text-white/50">حذف خودکار موارد دور ریخته پس از ۳۰ روز</p>
+            </div>
+          </div>
+          <input id="pref_recycleBin" type="checkbox" checked onchange="savePref('recycleBin', this.checked)" class="w-5 h-5 accent-[#7c5cfc] rounded">
+        </div>
+      </div>
+    </div>
+
+    <!-- امنیت و اثر انگشت -->
+    <div class="space-y-3">
+      <h3 class="text-xs font-bold text-white/70 px-1 flex items-center gap-2">
+        <i class="fa-solid fa-shield-halved accent-text"></i> امنیت، اثر انگشت و حریم خصوصی
+      </h3>
+      <div class="rounded-2xl bg-white/5 border border-white/10 divide-y divide-white/5">
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-teal-400">
+              <i class="fa-solid fa-fingerprint"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">سنسور بیومتریک و تشخیص چهره</p>
+              <p class="text-[10px] text-white/50">ورود به برنامه و بازگشایی آلبوم امن</p>
+            </div>
+          </div>
+          <input id="pref_biometric" type="checkbox" checked onchange="savePref('biometric', this.checked)" class="w-5 h-5 accent-[#7c5cfc] rounded">
+        </div>
+
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-purple-400">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">زمان قفل شدن خودکار</p>
+              <p class="text-[10px] text-white/50">پس از خروج از لومینا گالری</p>
+            </div>
+          </div>
+          <div id="lockTimeoutGroup" class="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10 text-[10px]">
+            <button type="button" data-lock="immediate" onclick="setLockTimeout('immediate')" class="lock-btn px-2 py-0.5 rounded-lg accent-bg text-white font-bold">بلافاصله</button>
+            <button type="button" data-lock="1m" onclick="setLockTimeout('1m')" class="lock-btn px-2 py-0.5 rounded-lg text-white/60 hover:text-white">۱ دقیقه</button>
+            <button type="button" data-lock="5m" onclick="setLockTimeout('5m')" class="lock-btn px-2 py-0.5 rounded-lg text-white/60 hover:text-white">۵ دقیقه</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ژست‌های لمسی -->
+    <div class="space-y-3">
+      <h3 class="text-xs font-bold text-white/70 px-1 flex items-center gap-2">
+        <i class="fa-solid fa-hand-pointer accent-text"></i> ژست‌های لمسی و کنترل سریع
+      </h3>
+      <div class="rounded-2xl bg-white/5 border border-white/10 divide-y divide-white/5">
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-sky-400">
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">دوبار ضربه برای بزرگ‌نمایی</p>
+              <p class="text-[10px] text-white/50">زوم سریع ۲۰۰٪ در مرکز تصویر</p>
+            </div>
+          </div>
+          <input id="pref_doubleTapZoom" type="checkbox" checked onchange="savePref('doubleTapZoom', this.checked)" class="w-5 h-5 accent-[#7c5cfc] rounded">
+        </div>
+
+        <div class="p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-indigo-400">
+              <i class="fa-solid fa-arrows-up-down"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">سوایپ به بالا برای نمایش مشخصات EXIF</p>
+              <p class="text-[10px] text-white/50">سرعت شاتر، دیافراگم، ISO و موقعیت مکانی</p>
+            </div>
+          </div>
+          <input id="pref_swipeExif" type="checkbox" checked onchange="savePref('swipeExif', this.checked)" class="w-5 h-5 accent-[#7c5cfc] rounded">
+        </div>
+      </div>
+    </div>
+
+    <!-- سازنده و اطلاعات نرم‌افزار -->
+    <a href="about.html" class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between hover:border-white/20 transition block">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full accent-bg flex items-center justify-center text-white text-xs font-bold">
+          AM
+        </div>
+        <div>
+          <p class="text-xs font-bold text-white">توسعه و طراحی با افتخار ❤️</p>
+          <p class="text-[10px] text-white/50">amir moradi • نسخه ۳.۴.۰ نایتلی</p>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-left text-xs text-white/40"></i>
+    </a>
+  </main>
+
+  <!-- توست اعلان -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full accent-bg text-white text-xs font-bold shadow-xl hidden z-50">
+    تنظیمات ذخیره شد
+  </div>
+
+  <!-- نوار نویگیشن پایین اپلیکیشن -->
+  <nav class="fixed bottom-0 inset-x-0 glass-nav border-t border-white/10 px-6 py-2.5 flex items-center justify-between z-50">
+    <a href="index.html" class="flex flex-col items-center gap-1 text-white/50 hover:text-white">
+      <i class="fa-solid fa-image text-lg"></i>
+      <span class="text-[11px]">گالری</span>
+    </a>
+    <a href="albums.html" class="flex flex-col items-center gap-1 text-white/50 hover:text-white">
+      <i class="fa-solid fa-folder text-lg"></i>
+      <span class="text-[11px]">آلبوم‌ها</span>
+    </a>
+    <a href="theme.html" class="flex flex-col items-center gap-1 text-white/50 hover:text-white">
+      <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+      <span class="text-[11px]">شخصی‌سازی</span>
+    </a>
+    <a href="settings.html" class="flex flex-col items-center gap-1 accent-text">
+      <i class="fa-solid fa-sliders text-lg"></i>
+      <span class="text-[11px] font-semibold">تنظیمات</span>
+    </a>
+  </nav>
+
+  <script>
+    let toastTimer = null;
+
+    function applyTheme() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('lumina_theme') || '{"accent":"#7c5cfc","bg":"#121318","blur":"16"}');
+        document.documentElement.style.setProperty('--accent', saved.accent || '#7c5cfc');
+        document.documentElement.style.setProperty('--bg', saved.bg || '#121318');
+        document.documentElement.style.setProperty('--blur', (saved.blur ?? '16') + 'px');
+      } catch (err) {
+        console.error('Theme error:', err);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function savePref(key, value) {
+      try {
+        localStorage.setItem('pref_' + key, JSON.stringify(value));
+        showToast('تنظیمات دستگاه به‌روزرسانی شد');
+      } catch (err) {
+        showToast('خطا در ذخیره تنظیمات');
+      }
+    }
+
+    function renderLockTimeoutUI(mode) {
+      document.querySelectorAll('.lock-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lock') === mode;
+        btn.className = active
+          ? 'lock-btn px-2 py-0.5 rounded-lg accent-bg text-white font-bold'
+          : 'lock-btn px-2 py-0.5 rounded-lg text-white/60 hover:text-white';
+      });
+    }
+
+    function setLockTimeout(mode) {
+      renderLockTimeoutUI(mode);
+      savePref('lockTimeout', mode);
+    }
+
+    function renderCacheUI() {
+      let cleared = false;
+      try {
+        cleared = JSON.parse(localStorage.getItem('pref_cacheCleared') || 'false');
+      } catch (err) {
+        cleared = false;
+      }
+      document.getElementById('cacheSize').innerText = cleared ? '۰ مگابایت' : '۴۲۰ مگابایت';
+    }
+
+    function clearCache() {
+      try {
+        localStorage.setItem('pref_cacheCleared', 'true');
+      } catch (err) {
+        // ignore storage error
+      }
+      renderCacheUI();
+      showToast('حافظه کش تصاویر پاک‌سازی شد!');
+    }
+
+    function loadSavedPrefs() {
+      const boolKeys = ['smooth120', 'autoHdr', 'recycleBin', 'biometric', 'doubleTapZoom', 'swipeExif'];
+      boolKeys.forEach(key => {
+        const el = document.getElementById('pref_' + key);
+        if (!el) return;
+        try {
+          const raw = localStorage.getItem('pref_' + key);
+          if (raw !== null) el.checked = Boolean(JSON.parse(raw));
+        } catch (err) {
+          // keep default checked state
+        }
+      });
+
+      const qualityEl = document.getElementById('pref_thumbQuality');
+      if (qualityEl) {
+        try {
+          const rawQuality = localStorage.getItem('pref_thumbQuality');
+          if (rawQuality !== null) {
+            const parsed = JSON.parse(rawQuality);
+            if (parsed === 'high' || parsed === 'medium') qualityEl.value = parsed;
+          }
+        } catch (err) {
+          // keep default
+        }
+      }
+
+      let lockMode = 'immediate';
+      try {
+        const rawLock = localStorage.getItem('pref_lockTimeout');
+        if (rawLock !== null) {
+          const parsedLock = JSON.parse(rawLock);
+          if (['immediate', '1m', '5m'].includes(parsedLock)) lockMode = parsedLock;
+        }
+      } catch (err) {
+        lockMode = 'immediate';
+      }
+      renderLockTimeoutUI(lockMode);
+      renderCacheUI();
+    }
+
+    applyTheme();
+    loadSavedPrefs();
+  </script>
+</body>
+</html>
